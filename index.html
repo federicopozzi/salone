@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oltre il Salone — Infografica Carriere IV Anno</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&family=Satisfy&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #E8467C;
+    --rosa-chiaro: #FFD6E0;
+    --lilla: #B388EB;
+    --lilla-scuro: #7B5EA7;
+    --pesca: #FFAB91;
+    --giallo: #FFD54F;
+    --menta: #81D4B8;
+    --bianco: #FFFDF9;
+    --testo: #2D1B33;
+    --grigio: #6B5B73;
+    --azzurro: #7EC8E3;
+    --corallo: #FF6B6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bianco);
+    color: var(--testo);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  .infografica {
+    width: 800px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    background: var(--bianco);
+  }
+
+  /* === HEADER === */
+  .header {
+    background: linear-gradient(135deg, var(--rosa) 0%, var(--lilla) 50%, var(--lilla-scuro) 100%);
+    padding: 50px 40px 45px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 40px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header .pretitolo {
+    font-family: 'Satisfy', cursive;
+    font-size: 22px;
+    color: var(--rosa-chiaro);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .header .sottotitolo {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 8px 22px;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  /* === INTRO === */
+  .intro {
+    text-align: center;
+    padding: 35px 40px 10px;
+  }
+
+  .intro p {
+    font-size: 16px;
+    color: var(--grigio);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .intro strong { color: var(--rosa); font-weight: 700; }
+
+  /* === MACRO-AREA SECTION === */
+  .area-section {
+    padding: 20px 30px;
+  }
+
+  .area-card {
+    border-radius: 20px;
+    padding: 28px 30px 24px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .area-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    border-radius: 0 20px 0 120px;
+    opacity: 0.08;
+    background: currentColor;
+  }
+
+  /* Color themes */
+  .area-moda { background: linear-gradient(135deg, #FFF0F3 0%, #FDE2FF 100%); }
+  .area-moda .area-icon { background: var(--rosa); }
+  .area-moda .area-title { color: var(--rosa); }
+  .area-moda .ruolo-chip { background: rgba(232,70,124,0.1); border-color: rgba(232,70,124,0.2); }
+
+  .area-comm { background: linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 100%); }
+  .area-comm .area-icon { background: var(--pesca); }
+  .area-comm .area-title { color: #E65100; }
+  .area-comm .ruolo-chip { background: rgba(255,171,145,0.15); border-color: rgba(255,171,145,0.3); }
+
+  .area-bene { background: linear-gradient(135deg, #E8F5E9 0%, #E0F2F1 100%); }
+  .area-bene .area-icon { background: var(--menta); }
+  .area-bene .area-title { color: #2E7D5B; }
+  .area-bene .ruolo-chip { background: rgba(129,212,184,0.15); border-color: rgba(129,212,184,0.3); }
+
+  .area-digi { background: linear-gradient(135deg, #E3F2FD 0%, #EDE7F6 100%); }
+  .area-digi .area-icon { background: var(--azzurro); }
+  .area-digi .area-title { color: #1565C0; }
+  .area-digi .ruolo-chip { background: rgba(126,200,227,0.15); border-color: rgba(126,200,227,0.3); }
+
+  .area-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .area-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .area-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: #fff;
+  }
+
+  .area-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    margin-bottom: 2px;
+  }
+
+  .area-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .ruoli-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .ruolo-chip {
+    border: 1px solid;
+    border-radius: 14px;
+    padding: 14px 16px;
+    position: relative;
+  }
+
+  .ruolo-chip .ruolo-emoji {
+    font-size: 20px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .ruolo-chip .ruolo-nome {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--testo);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .ruolo-chip .ruolo-desc {
+    font-size: 11.5px;
+    color: var(--grigio);
+    line-height: 1.3;
+  }
+
+  /* === TABELLA DOVE PUOI LAVORARE === */
+  .tabella-section {
+    padding: 15px 30px 20px;
+  }
+
+  .tabella-titolo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--testo);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .tabella-sotto {
+    text-align: center;
+    font-size: 14px;
+    color: var(--grigio);
+    margin-bottom: 20px;
+  }
+
+  .tabella-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid #F0E6F6;
+  }
+
+  .tabella-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr;
+    align-items: center;
+    border-bottom: 1px solid #F0E6F6;
+    min-height: 62px;
+  }
+
+  .tabella-row:last-child { border-bottom: none; }
+
+  .tabella-row:nth-child(odd) { background: #FDF8FF; }
+  .tabella-row:nth-child(even) { background: #fff; }
+
+  .tab-settore {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lilla-scuro);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    background: rgba(179,136,235,0.08);
+    border-right: 2px solid #F0E6F6;
+  }
+
+  .tab-settore .tab-emoji { font-size: 18px; }
+
+  .tab-dove {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--grigio);
+    line-height: 1.3;
+    border-right: 1px solid #F0E6F6;
+  }
+
+  .tab-ruolo {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rosa);
+    line-height: 1.3;
+  }
+
+  .tabella-head {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr;
+    background: linear-gradient(135deg, var(--lilla) 0%, var(--rosa) 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .tabella-head > div {
+    padding: 12px 16px;
+  }
+
+  /* === CONSIGLIO BOX === */
+  .consiglio-section {
+    padding: 10px 30px 40px;
+  }
+
+  .consiglio-box {
+    background: linear-gradient(135deg, var(--rosa) 0%, var(--lilla-scuro) 100%);
+    border-radius: 22px;
+    padding: 32px 36px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .consiglio-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .consiglio-box::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30%;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .consiglio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .consiglio-titolo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .consiglio-testo {
+    font-size: 14.5px;
+    line-height: 1.65;
+    opacity: 0.93;
+    max-width: 650px;
+  }
+
+  .consiglio-testo strong {
+    color: var(--giallo);
+    font-weight: 700;
+  }
+
+  .iva-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,213,79,0.2);
+    border: 1px solid rgba(255,213,79,0.4);
+    border-radius: 12px;
+    padding: 10px 20px;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .iva-badge .iva-icon { font-size: 20px; }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 20px 30px 35px;
+    font-size: 11px;
+    color: #B8A8C0;
+    letter-spacing: 0.3px;
+  }
+
+  .footer .credit {
+    font-family: 'Satisfy', cursive;
+    font-size: 15px;
+    color: var(--lilla);
+    margin-bottom: 4px;
+  }
+
+  /* === DECORATIVE DIVIDERS === */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 30px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #F0E6F6, transparent);
+  }
+
+  .divider-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--lilla);
+    opacity: 0.3;
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    .infografica { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="infografica">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="pretitolo">Il tuo diploma è solo l'inizio</div>
+    <h1>Oltre<br>il Salone</h1>
+    <div class="sottotitolo">
+      Tutte le strade professionali che il tuo diploma tecnico del IV anno può aprirti — ben oltre le forbici e il phon.
+    </div>
+    <div class="badge">📋 Diploma Tecnico IV Anno · Sistema IeFP</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>Hai scelto un percorso che ti dà <strong>competenze trasversali</strong> richieste in settori che nemmeno immagini. Ecco le <strong>4 macro-aree</strong> dove puoi costruire la tua carriera.</p>
+  </div>
+
+  <!-- AREA 1 — MODA, SPETTACOLO E MEDIA -->
+  <div class="area-section">
+    <div class="area-card area-moda">
+      <div class="area-header">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        </div>
+        <div>
+          <div class="area-num">Area 01</div>
+          <div class="area-title">Moda, Spettacolo e Media</div>
+        </div>
+      </div>
+      <div class="ruoli-grid">
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">💄</span>
+          <div class="ruolo-nome">MUA Editoriale</div>
+          <div class="ruolo-desc">Make-up per riviste, campagne pubblicitarie e red carpet</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">🎬</span>
+          <div class="ruolo-nome">Hair Stylist di Set</div>
+          <div class="ruolo-desc">Acconciature per cinema, TV e produzioni video</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">🎭</span>
+          <div class="ruolo-nome">Truccatore SFX</div>
+          <div class="ruolo-desc">Effetti speciali per teatro, film e eventi live</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">👗</span>
+          <div class="ruolo-nome">Consulente d'Immagine</div>
+          <div class="ruolo-desc">Personal shopper e stylist per clienti privati</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AREA 2 — COMMERCIALE E AZIENDALE -->
+    <div class="area-card area-comm">
+      <div class="area-header">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6H16V4C16 2.89 15.11 2 14 2H10C8.89 2 8 2.89 8 4V6H4C2.89 6 2 6.89 2 8V19C2 20.11 2.89 21 4 21H20C21.11 21 22 20.11 22 19V8C22 6.89 21.11 6 20 6ZM10 4H14V6H10V4Z"/></svg>
+        </div>
+        <div>
+          <div class="area-num">Area 02</div>
+          <div class="area-title">Commerciale e Aziendale</div>
+        </div>
+      </div>
+      <div class="ruoli-grid">
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">🎓</span>
+          <div class="ruolo-nome">Beauty Trainer</div>
+          <div class="ruolo-desc">Formatrice per brand cosmetici e accademie</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">📊</span>
+          <div class="ruolo-nome">Sales Representative</div>
+          <div class="ruolo-desc">Vendita e consulenza prodotti professionali</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">🔬</span>
+          <div class="ruolo-nome">Product Tester</div>
+          <div class="ruolo-desc">Testa e valuta nuovi prodotti cosmetici</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">✨</span>
+          <div class="ruolo-nome">Brand Ambassador</div>
+          <div class="ruolo-desc">Volto e voce di un marchio di bellezza</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AREA 3 — BENESSERE E SANITARIA -->
+    <div class="area-card area-bene">
+      <div class="area-header">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg>
+        </div>
+        <div>
+          <div class="area-num">Area 03</div>
+          <div class="area-title">Benessere e Sanitaria</div>
+        </div>
+      </div>
+      <div class="ruoli-grid">
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">🧖‍♀️</span>
+          <div class="ruolo-nome">Operatrice SPA</div>
+          <div class="ruolo-desc">Wellness Manager in centri benessere e hotel</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">🖊️</span>
+          <div class="ruolo-nome">Dermo-pigmentista</div>
+          <div class="ruolo-desc">Micropigmentazione e trucco semipermanente</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">💛</span>
+          <div class="ruolo-nome">Estetica Oncologica</div>
+          <div class="ruolo-desc">Supporto estetico a chi affronta terapie oncologiche</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">💉</span>
+          <div class="ruolo-nome">Assistente Med. Estetica</div>
+          <div class="ruolo-desc">Supporto in studi di medicina estetica</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AREA 4 — DIGITAL & MANAGEMENT -->
+    <div class="area-card area-digi">
+      <div class="area-header">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1C5.9 1 5 1.9 5 3V21C5 22.1 5.9 23 7 23H17C18.1 23 19 22.1 19 21V3C19 1.9 18.1 1.01 17 1.01ZM17 19H7V5H17V19Z"/></svg>
+        </div>
+        <div>
+          <div class="area-num">Area 04</div>
+          <div class="area-title">Digital &amp; Management</div>
+        </div>
+      </div>
+      <div class="ruoli-grid">
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">📱</span>
+          <div class="ruolo-nome">Beauty Content Creator</div>
+          <div class="ruolo-desc">Crea contenuti beauty per social e brand</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">🏪</span>
+          <div class="ruolo-nome">Store Manager</div>
+          <div class="ruolo-desc">Gestione di punti vendita beauty e profumerie</div>
+        </div>
+        <div class="ruolo-chip">
+          <span class="ruolo-emoji">✍️</span>
+          <div class="ruolo-nome">Beauty Copywriter</div>
+          <div class="ruolo-desc">Testi per campagne, packaging e blog di settore</div>
+        </div>
+        <div class="ruolo-chip" style="border-style: dashed; opacity: 0.7;">
+          <span class="ruolo-emoji">🚀</span>
+          <div class="ruolo-nome">E tante altre…</div>
+          <div class="ruolo-desc">Il settore beauty si evolve ogni giorno!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- TABELLA — DOVE PUOI LAVORARE? -->
+  <div class="tabella-section">
+    <div class="tabella-titolo">📍 Dove puoi lavorare?</div>
+    <div class="tabella-sotto">Settori, luoghi e ruoli — combinazioni che non ti aspetti</div>
+    <div class="tabella-grid">
+      <div class="tabella-head">
+        <div>Settore</div>
+        <div>Dove</div>
+        <div>Ruolo</div>
+      </div>
+      <div class="tabella-row">
+        <div class="tab-settore"><span class="tab-emoji">🎉</span> Eventi</div>
+        <div class="tab-dove">Hotel di lusso, Matrimoni</div>
+        <div class="tab-ruolo">Wedding Beauty Coordinator</div>
+      </div>
+      <div class="tabella-row">
+        <div class="tab-settore"><span class="tab-emoji">🚢</span> Turismo</div>
+        <div class="tab-dove">Navi da crociera, Resort</div>
+        <div class="tab-ruolo">SPA Therapist / Hair Artist</div>
+      </div>
+      <div class="tabella-row">
+        <div class="tab-settore"><span class="tab-emoji">📸</span> Editoria</div>
+        <div class="tab-dove">Studi fotografici, Agenzie</div>
+        <div class="tab-ruolo">Session Stylist / MUA</div>
+      </div>
+      <div class="tabella-row">
+        <div class="tab-settore"><span class="tab-emoji">🏢</span> Corporate</div>
+        <div class="tab-dove">Sedi aziendali, Accademie</div>
+        <div class="tab-ruolo">Tecnico Dimostratore</div>
+      </div>
+      <div class="tabella-row">
+        <div class="tab-settore"><span class="tab-emoji">💼</span> Freelance</div>
+        <div class="tab-dove">Domicilio, Coworking beauty</div>
+        <div class="tab-ruolo">Onicotecnica / Specialista Ciglia</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- CONSIGLIO IN PIÙ -->
+  <div class="consiglio-section">
+    <div class="consiglio-box">
+      <div class="consiglio-label">💡 Il consiglio in più</div>
+      <div class="consiglio-titolo">Il tuo diploma vale più di quel che pensi</div>
+      <div class="consiglio-testo">
+        Il diploma tecnico del IV anno ti dà le <strong>basi legali per aprire Partita IVA</strong> e lavorare in proprio. Non sei legata a un solo salone: puoi diventare una <strong>freelance multipotenziale</strong> e muoverti liberamente tra moda, formazione, consulenza d'immagine e molto altro. Il mondo beauty ha bisogno di professioniste complete — e tu hai già le carte in regola per esserlo.
+      </div>
+      <div class="iva-badge">
+        <span class="iva-icon">📄</span>
+        Diploma IV Anno → Abilitazione P.IVA → Libertà professionale
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="credit">Immaginazione e Lavoro</div>
+    Centro di Formazione Professionale · A.F. 2025/26
+  </div>
+
+</div>
+</body>
+</html>
